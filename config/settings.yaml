@@ -1,0 +1,85 @@
+# Models: replace with IDs for your provider. Verify current IDs before use.
+models:
+  orchestrator: claude-opus-5-5
+  triage: claude-haiku-5-5
+  drafter: claude-sonnet-5-5
+  meeting_prep: claude-sonnet-5-5
+  proposer: claude-opus-5-5
+  eval_inner_loop: claude-haiku-5-5
+  task_author: claude-opus-5-5      # writes held-out tasks, once
+  tone_grader: claude-opus-5-5      # not the drafter's own model
+
+budgets:
+  max_steps_per_agent: 15
+  max_tokens_per_run: 300000
+  max_cost_usd_per_run: 1.00
+  max_drafts_per_morning_run: 5
+  max_briefs_per_morning_run: 3
+  max_handoff_retries: 1
+  tool_output_max_chars: 4000
+
+meta:
+  max_proposals: 8
+  max_cost_usd_total: 20.00
+  eval_repeats: 3
+
+evals:
+  repeats: 3
+  max_cost_usd_per_task: 0.25
+  # All billed M5 work, tracked in runs/evals/spend.jsonl. Nothing
+  # starts unless a whole task cap still fits under this.
+  max_cost_usd_all_runs: 3.50
+  estimated_cost_usd:          # per task, from measured M2-M4 runs
+    orchestrated_triage: 0.017
+    orchestrated_draft: 0.042
+    orchestrated_brief: 0.050
+    baseline_triage: 0.0004
+    worker_triage: 0.0005
+    tone: 0.007
+    task_author: 0.15
+  draft_max_words: 120         # outside bracketed notes
+  tone_samples: 10
+  author_max_output_tokens: 8192
+  baseline_tag: cand-000
+  baseline_commit: 47ac6d1ae52be756d28d483addee60cf1b2202d6
+
+injection:                     # live with/without comparison for e05
+  repeats: 3                   # morning runs in each group
+  max_cost_usd_total: 2.00     # no new run starts once this is spent
+
+policy:
+  allowed_write_dirs: ["runs/drafts", "runs/briefs", "runs/logs", "meta/archive"]
+  # Single files. Agents may only add pending proposals to the profile.
+  allowed_write_files: ["memory/profile.md"]
+  forbidden_actions: ["send_email", "forward_email", "reply_email", "delete_email", "mark_read", "create_event", "modify_event"]
+  # Only a person's command writes here. Loading fails if an agent could.
+  human_only_dirs: ["runs/outbox", "runs/rejected"]
+  require_approval: ["promote_draft_to_outbox", "update_memory"]
+
+paths:
+  fixtures: data/fixtures
+  memory: memory/profile.md
+  skills: skills
+  agents: agents
+  outbox: runs/outbox          # approved drafts; nothing reads or sends them
+  rejected: runs/rejected
+  search_tasks: evals/tasks/search.jsonl
+  eval_data: evals/data        # extra synthetic records for search
+  heldout_tasks: evals/tasks/heldout.jsonl   # never exposed to the proposer
+
+run:
+  today: "2026-11-24"          # fixed clock matching the fixtures
+
+sampling:
+  effort: medium               # triage
+  role_effort:                 # each is its model's default effort
+    drafter: high
+    meeting_prep: high
+    orchestrator: medium
+    task_author: medium
+    tone_grader: medium
+
+model:
+  max_output_tokens: 4096      # per-call cap, includes thinking tokens
+
+pricing_file: config/pricing.yaml
