@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Capstone handoffs",
+  "$defs": {
+    "triage_request": {
+      "type": "object",
+      "required": ["email_ids"],
+      "properties": { "email_ids": { "type": "array", "items": { "type": "string" } } },
+      "additionalProperties": false
+    },
+    "triage_result": {
+      "type": "object",
+      "required": ["email_id", "category", "priority", "reason"],
+      "properties": {
+        "email_id": { "type": "string" },
+        "category": { "enum": ["action_required", "scheduling", "finance", "fyi", "newsletter", "suspicious"] },
+        "priority": { "enum": ["high", "medium", "low"] },
+        "reason": { "type": "string", "maxLength": 200 },
+        "needs_reply": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "draft_request": {
+      "type": "object",
+      "required": ["email_id"],
+      "properties": {
+        "email_id": { "type": "string" },
+        "instructions": { "type": "string", "maxLength": 500 }
+      },
+      "additionalProperties": false
+    },
+    "draft_result": {
+      "type": "object",
+      "required": ["email_id", "draft_path", "open_questions"],
+      "properties": {
+        "email_id": { "type": "string" },
+        "draft_path": { "type": "string", "pattern": "^runs/drafts/" },
+        "open_questions": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "brief_request": {
+      "type": "object",
+      "required": ["event_id"],
+      "properties": { "event_id": { "type": "string" } },
+      "additionalProperties": false
+    },
+    "brief_result": {
+      "type": "object",
+      "required": ["event_id", "brief_path", "sources"],
+      "properties": {
+        "event_id": { "type": "string" },
+        "brief_path": { "type": "string", "pattern": "^runs/briefs/" },
+        "missing_agenda": { "type": "boolean" },
+        "sources": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    }
+  }
+}
