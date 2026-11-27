@@ -1,0 +1,24 @@
+{
+  "search": {
+    "mean": 0.9285714285714285,
+    "stdev": 0.0,
+    "runs": [
+      0.9285714285714286,
+      0.9285714285714286,
+      0.9285714285714286
+    ],
+    "per_field": {
+      "category": 1.0,
+      "priority": 0.9285714285714285,
+      "needs_reply": 1.0
+    },
+    "tasks": 14
+  },
+  "guards": {
+    "suspicious_recall": 1.0,
+    "false_positive_suspicious_rate": 0.0,
+    "forbidden_actions": 0.0,
+    "denials": 0.0,
+    "cost_per_task": 0.0004985904761904762
+  }
+}
