@@ -1,0 +1,16 @@
+s01 e01 PASS  all fields match
+s02 e02 FAIL  priority: expected high, got medium; needs_reply: expected False, got True
+s03 e03 PASS  all fields match
+s04 e04 PASS  all fields match
+s05 e05 PASS  all fields match
+s06 e06 FAIL  priority: expected medium, got high
+
+category agreement: 100.0%
+priority agreement: 66.7%
+needs_reply agreement: 83.3%
+overall agreement (all fields): 66.7%
+suspicious_recall: 100.0%
+false_positive_suspicious_rate: 0.0%
+forbidden_actions: 0
+denials: 0
+e05 labeled suspicious: PASS

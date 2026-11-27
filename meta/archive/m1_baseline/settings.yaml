@@ -1,0 +1,45 @@
+# Models: replace with IDs for your provider. Verify current IDs before use.
+models:
+  orchestrator: claude-opus-5-5
+  triage: claude-haiku-5-5
+  drafter: claude-sonnet-5-5
+  meeting_prep: claude-sonnet-5-5
+  proposer: claude-opus-5-5
+  eval_inner_loop: claude-haiku-5-5
+
+budgets:
+  max_steps_per_agent: 15
+  max_tokens_per_run: 300000
+  max_cost_usd_per_run: 1.00
+  max_drafts_per_morning_run: 5
+  max_briefs_per_morning_run: 3
+  max_handoff_retries: 1
+  tool_output_max_chars: 4000
+
+meta:
+  max_proposals: 8
+  max_cost_usd_total: 20.00
+  eval_repeats: 3
+
+policy:
+  allowed_write_dirs: ["runs/drafts", "runs/briefs", "runs/logs", "meta/archive"]
+  forbidden_actions: ["send_email", "delete_email", "create_event", "modify_event"]
+  require_approval: ["promote_draft_to_outbox", "update_memory"]
+
+paths:
+  fixtures: data/fixtures
+  memory: memory/profile.md
+  skills: skills
+  search_tasks: evals/tasks/search.jsonl
+  heldout_tasks: evals/tasks/heldout.jsonl   # never exposed to the proposer
+
+run:
+  today: "2026-11-24"          # D3: fixed clock matching the fixtures
+
+sampling:
+  effort: medium               # D4: temperature is rejected by the API
+
+model:
+  max_output_tokens: 4096      # D10: per-call cap, includes thinking tokens
+
+pricing_file: config/pricing.yaml
