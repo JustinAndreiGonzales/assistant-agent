@@ -1,0 +1,14 @@
+# Runtime
+anthropic==2.13.0
+jsonschema==4.26.0
+PyYAML==6.0.4
+python-dotenv==1.2.4
+
+# Tests and PEP 8 enforcement
+pytest==9.2.0
+flake8==7.5.0
+pycodestyle==2.15.0
+pep8-naming==0.15.1
+flake8-import-order==0.19.2
+flake8-docstrings==1.7.0
+pydocstyle==6.3.0
